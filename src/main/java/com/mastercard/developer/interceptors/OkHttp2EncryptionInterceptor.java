@@ -18,14 +18,12 @@ public abstract class OkHttp2EncryptionInterceptor implements Interceptor {
     protected abstract String decryptPayload(Response response, Response.Builder newBuilder, String responsePayload) throws EncryptionException;
 
     public static OkHttp2EncryptionInterceptor from(EncryptionConfig config) {
-        return config.getScheme().equals(EncryptionConfig.Scheme.JWE) ? new OkHttp2JweInterceptor(config) : new OkHttp2FieldLevelEncryptionInterceptor(config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Response intercept(Chain chain) throws IOException {
-        Request encryptedRequest = handleRequest(chain.request());
-        Response encryptedResponse = chain.proceed(encryptedRequest);
-        return handleResponse(encryptedResponse);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private Request handleRequest(Request request) throws IOException {
@@ -36,24 +34,17 @@ public abstract class OkHttp2EncryptionInterceptor implements Interceptor {
                 // Nothing to encrypt
                 return request;
             }
-
             // Read request payload
             String requestPayload;
             try (Buffer buffer = new Buffer()) {
                 request.body().writeTo(buffer);
                 requestPayload = buffer.readUtf8();
             }
-
             // Encrypt fields & update headers
             Request.Builder requestBuilder = request.newBuilder();
             String encryptedPayload = encryptPayload(request, requestBuilder, requestPayload);
-
             RequestBody encryptedBody = RequestBody.create(encryptedPayload.getBytes(), requestBody.contentType());
-            return requestBuilder
-                    .method(request.method(), encryptedBody)
-                    .header("Content-Length", String.valueOf(encryptedBody.contentLength()))
-                    .build();
-
+            return requestBuilder.method(request.method(), encryptedBody).header("Content-Length", String.valueOf(encryptedBody.contentLength())).build();
         } catch (EncryptionException e) {
             throw new IOException("Failed to intercept and encrypt request!", e);
         }
@@ -67,27 +58,20 @@ public abstract class OkHttp2EncryptionInterceptor implements Interceptor {
                 // Nothing to decrypt
                 return response;
             }
-
             // Read response payload
             String responsePayload = responseBody.string();
             if (isNullOrEmpty(responsePayload)) {
                 // Nothing to decrypt
                 return response;
             }
-
             // Decrypt fields & update headers
             Response.Builder responseBuilder = response.newBuilder();
             String decryptedPayload = decryptPayload(response, responseBuilder, responsePayload);
-
             try (ResponseBody decryptedBody = ResponseBody.create(decryptedPayload.getBytes(), responseBody.contentType())) {
-                return responseBuilder
-                        .body(decryptedBody)
-                        .header("Content-Length", String.valueOf(decryptedBody.contentLength()))
-                        .build();
+                return responseBuilder.body(decryptedBody).header("Content-Length", String.valueOf(decryptedBody.contentLength())).build();
             }
         } catch (EncryptionException e) {
             throw new IOException("Failed to intercept and decrypt response!", e);
         }
     }
-
 }

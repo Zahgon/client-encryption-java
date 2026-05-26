@@ -19,11 +19,11 @@ public class HttpExecuteJweInterceptor extends HttpExecuteEncryptionInterceptor 
 
     @Override
     protected String encryptPayload(HttpHeaders headers, String requestPayload) throws EncryptionException {
-        return JweEncryption.encryptPayload(requestPayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String decryptPayload(HttpHeaders headers, String responsePayload) throws EncryptionException {
-        return JweEncryption.decryptPayload(responsePayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -9,11 +9,11 @@ public class JsonSmartJsonEngine extends JsonEngine {
 
     @Override
     public JsonProvider getJsonProvider() {
-        return jsonProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object parse(String string) {
-        return jsonProvider.parse(string);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

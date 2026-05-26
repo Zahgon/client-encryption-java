@@ -21,6 +21,6 @@ public class OpenFeignJweEncoder extends OpenFeignEncoderExecutor {
 
     @Override
     protected String encryptPayload(RequestTemplate requestTemplate, String requestPayload) throws EncryptionException {
-        return JweEncryption.encryptPayload(requestPayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

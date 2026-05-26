@@ -21,6 +21,6 @@ public class OpenFeignJweDecoder extends OpenFeignDecoderExecutor {
 
     @Override
     protected String decryptPayload(Response response, String responsePayload) throws EncryptionException {
-        return JweEncryption.decryptPayload(responsePayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

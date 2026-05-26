@@ -5,9 +5,13 @@ import com.mastercard.developer.json.JsonEngine;
 import com.mastercard.developer.utils.EncodingUtils;
 
 public final class JweHeader {
+
     private final String enc;
+
     private final String kid;
+
     private final String alg;
+
     private final String cty;
 
     public JweHeader(String alg, String enc, String kid, String cty) {
@@ -18,36 +22,26 @@ public final class JweHeader {
     }
 
     String toJson() {
-        JsonEngine engine = JsonEngine.getDefault();
-        Object obj = engine.parse("{}");
-
-        if(this.kid != null) {
-            engine.addProperty(obj, "kid", this.kid);
-        }
-        if(this.cty != null) {
-            engine.addProperty(obj, "cty", this.cty);
-        }
-        if(this.enc != null) {
-            engine.addProperty(obj, "enc", this.enc);
-        }
-        if(this.alg != null) {
-            engine.addProperty(obj, "alg", this.alg);
-        }
-        return engine.toJsonString(obj);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static JweHeader parseJweHeader(String encodedHeader, JsonEngine jsonEngine) {
-        Object headerObj = jsonEngine.parse(new String(EncodingUtils.base64Decode(encodedHeader)));
-        JsonProvider jsonProvider = jsonEngine.getJsonProvider();
-        String alg = jsonProvider.getMapValue(headerObj, "alg").toString();
-        String enc = jsonProvider.getMapValue(headerObj, "enc").toString();
-        String kid = jsonProvider.getMapValue(headerObj, "kid").toString();
-        Object cty = jsonProvider.getMapValue(headerObj, "cty");
-        return new JweHeader(alg, enc, kid, cty != null ? cty.toString() : null);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    String getEnc() { return enc; }
-    String getAlg() { return alg; }
-    String getKid() { return kid; }
-    String getCty() { return cty; }
+    String getEnc() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    String getAlg() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    String getKid() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    String getCty() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

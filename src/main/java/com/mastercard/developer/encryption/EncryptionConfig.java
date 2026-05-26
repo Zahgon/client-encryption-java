@@ -15,8 +15,8 @@ public abstract class EncryptionConfig {
      * The different methods of encryption
      */
     public enum Scheme {
-        LEGACY,
-        JWE
+
+        LEGACY, JWE
     }
 
     /**
@@ -46,11 +46,9 @@ public abstract class EncryptionConfig {
      */
     PrivateKey decryptionKey;
 
-
     /**
      * IV size in bytes
      */
-
     Integer ivSize = 16;
 
     /**
@@ -84,36 +82,39 @@ public abstract class EncryptionConfig {
      */
     String encryptedValueFieldName = null;
 
-    public String getEncryptionKeyFingerprint() { return encryptionKeyFingerprint; }
+    public String getEncryptionKeyFingerprint() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     public Certificate getEncryptionCertificate() {
-        return encryptionCertificate;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PublicKey getEncryptionKey() {
-        if (encryptionKey != null) {
-            return encryptionKey;
-        }
-        return encryptionCertificate.getPublicKey();
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public PrivateKey getDecryptionKey() {
-        return decryptionKey;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Scheme getScheme() { return scheme; }
+    public Scheme getScheme() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
     Map<String, String> getEncryptionPaths() {
-        return encryptionPaths;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     Map<String, String> getDecryptionPaths() {
-        return decryptionPaths;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     String getEncryptedValueFieldName() {
-        return encryptedValueFieldName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    public Integer getIVSize() { return ivSize; }
+    public Integer getIVSize() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

@@ -6,11 +6,9 @@ import feign.Response;
 import feign.Util;
 import feign.codec.DecodeException;
 import feign.codec.Decoder;
-
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.nio.charset.StandardCharsets;
-
 import static com.mastercard.developer.utils.FeignUtils.updateHeader;
 
 /**
@@ -19,8 +17,7 @@ import static com.mastercard.developer.utils.FeignUtils.updateHeader;
 public abstract class OpenFeignDecoderExecutor implements Decoder {
 
     public static OpenFeignDecoderExecutor from(EncryptionConfig config, Decoder delegate) {
-        return config.getScheme().equals(EncryptionConfig.Scheme.JWE) ?
-                new OpenFeignJweDecoder(config, delegate) : new OpenFeignFieldLevelEncryptionDecoder(config, delegate);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     private final Decoder delegate;
@@ -33,34 +30,10 @@ public abstract class OpenFeignDecoderExecutor implements Decoder {
 
     @Override
     public Object decode(Response response, Type type) throws IOException {
-        try {
-            // Check response actually has a payload
-            Response.Body body = response.body();
-            if (body == null || body.length() <= 0) {
-                // Nothing to decrypt
-                return this.delegate.decode(response, type);
-            }
-
-            // Read response payload
-            String responsePayload = Util.toString(body.asReader(StandardCharsets.UTF_8));
-
-            // Decrypt fields & update headers
-            String decryptedPayload = decryptPayload(response, responsePayload);
-            response = removeHeaders(response);
-
-            response = updateHeader(response, "Content-Length", String.valueOf(decryptedPayload.length()));
-            response = response.toBuilder()
-                    .body(decryptedPayload, StandardCharsets.UTF_8)
-                    .build();
-        } catch (EncryptionException e) {
-            throw new DecodeException(response.status(), "Failed to intercept and decrypt response!", response.request(), e);
-        }
-
-        // Call the regular decoder
-        return this.delegate.decode(response, type);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     protected Response removeHeaders(Response response) {
-        return response;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

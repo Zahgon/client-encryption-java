@@ -9,8 +9,8 @@ public class FieldLevelEncryptionConfig extends EncryptionConfig {
      * The different ways of encoding the field and header values.
      */
     public enum FieldValueEncoding {
-        BASE64,
-        HEX
+
+        BASE64, HEX
     }
 
     /**
@@ -90,37 +90,37 @@ public class FieldLevelEncryptionConfig extends EncryptionConfig {
      * If the encryption parameters must be written to/read from HTTP headers.
      */
     public boolean useHttpHeaders() {
-        return encryptedKeyHeaderName != null && ivHeaderName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     /**
      * If the encryption parameters must be written to/read from HTTP payloads.
      */
     boolean useHttpPayloads() {
-        return encryptedKeyFieldName != null && ivFieldName != null;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getOaepPaddingDigestAlgorithmHeaderName() {
-        return oaepPaddingDigestAlgorithmHeaderName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getIvHeaderName() {
-        return ivHeaderName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEncryptedKeyHeaderName() {
-        return encryptedKeyHeaderName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEncryptionCertificateFingerprintHeaderName() {
-        return encryptionCertificateFingerprintHeaderName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEncryptionKeyFingerprintHeaderName() {
-        return encryptionKeyFingerprintHeaderName;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     public String getEncryptionCertificateFingerprint() {
-        return encryptionCertificateFingerprint;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

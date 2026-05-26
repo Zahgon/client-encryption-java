@@ -2,7 +2,6 @@ package com.mastercard.developer.interceptors;
 
 import com.google.api.client.http.HttpExecuteInterceptor;
 import com.google.api.client.http.HttpRequest;
-
 import java.io.IOException;
 import java.util.List;
 
@@ -19,8 +18,6 @@ public class HttpExecuteInterceptorChain implements HttpExecuteInterceptor {
 
     @Override
     public void intercept(HttpRequest request) throws IOException {
-        for (HttpExecuteInterceptor interceptor: requestInterceptors) {
-            interceptor.intercept(request);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

@@ -6,7 +6,6 @@ import com.jayway.jsonpath.JsonPath;
 import com.jayway.jsonpath.Option;
 import com.jayway.jsonpath.spi.json.JsonProvider;
 import com.mastercard.developer.json.JsonEngine;
-
 import java.util.Collection;
 import java.util.Collections;
 
@@ -17,6 +16,7 @@ public final class JsonParser {
     }
 
     static JsonEngine jsonEngine;
+
     static Configuration jsonPathConfig = withJsonEngine(JsonEngine.getDefault());
 
     /**
@@ -24,73 +24,27 @@ public final class JsonParser {
      *
      * @param jsonEngine A {@link com.mastercard.developer.json.JsonEngine} instance
      */
-   public static synchronized Configuration withJsonEngine(JsonEngine jsonEngine) {
-        JsonParser.jsonEngine = jsonEngine;
-        JsonParser.jsonPathConfig = new Configuration.ConfigurationBuilder()
-                .jsonProvider(jsonEngine.getJsonProvider())
-                .options(Option.SUPPRESS_EXCEPTIONS)
-                .build();
-        return jsonPathConfig;
+    public static synchronized Configuration withJsonEngine(JsonEngine jsonEngine) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void addDecryptedDataToPayload(DocumentContext payloadContext, String decryptedValue, String jsonPathOut) {
-        JsonProvider jsonProvider = jsonPathConfig.jsonProvider();
-        Object decryptedValueJsonElement = jsonEngine.parse(decryptedValue);
-
-        if (!jsonEngine.isJsonObject(decryptedValueJsonElement)) {
-            // Array or primitive: overwrite
-            payloadContext.set(jsonPathOut, decryptedValueJsonElement);
-            return;
-        }
-
-        // Object: merge
-        int length = jsonProvider.length(decryptedValueJsonElement);
-        Collection<String> propertyKeys = (0 == length) ? Collections.emptyList() : jsonProvider.getPropertyKeys(decryptedValueJsonElement);
-        for (String key : propertyKeys) {
-            deleteIfExists( payloadContext, jsonPathOut + "." + key);
-            payloadContext.put(jsonPathOut, key, jsonProvider.getMapValue(decryptedValueJsonElement, key));
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static void checkOrCreateOutObject(DocumentContext context, String jsonPathOutString) {
-        Object outJsonObject = readJsonObject(context, jsonPathOutString);
-        if (null != outJsonObject) {
-            // Object already exists
-            return;
-        }
-
-        // Path does not exist: if parent exists then we create a new object under the parent
-        String parentJsonPath = JsonEngine.getParentJsonPath(jsonPathOutString);
-        Object parentJsonObject = readJsonObject(context, parentJsonPath);
-        if (parentJsonObject == null) {
-            throw new IllegalArgumentException(String.format("Parent path not found in payload: '%s'!", parentJsonPath));
-        }
-        outJsonObject = jsonPathConfig.jsonProvider().createMap();
-        String elementKey = JsonEngine.getJsonElementKey(jsonPathOutString);
-        context.put(parentJsonPath, elementKey, outJsonObject);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Object readJsonElement(DocumentContext context, String jsonPathString) {
-        Object payloadJsonObject = context.json();
-        JsonPath jsonPath = JsonPath.compile(jsonPathString);
-        return jsonPath.read(payloadJsonObject, jsonPathConfig);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     static Object readJsonObject(DocumentContext context, String jsonPathString) {
-        Object jsonElement = readJsonElement(context, jsonPathString);
-        if (jsonElement == null) {
-            return null;
-        }
-        if (!jsonEngine.isJsonObject(jsonElement)) {
-            throw new IllegalArgumentException(String.format("JSON object expected at path: '%s'!", jsonPathString));
-        }
-        return jsonElement;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
-    static void deleteIfExists(DocumentContext context, String jsonPathString){
-       Object value = context.read(jsonPathString);
-       if(value != null){
-           context.delete(jsonPathString);
-       }
+    static void deleteIfExists(DocumentContext context, String jsonPathString) {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

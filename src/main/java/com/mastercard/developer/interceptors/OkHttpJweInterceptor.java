@@ -20,11 +20,11 @@ public class OkHttpJweInterceptor extends OkHttpEncryptionInterceptor {
 
     @Override
     protected String encryptPayload(Request request, Request.Builder requestBuilder, String requestPayload) throws EncryptionException {
-        return JweEncryption.encryptPayload(requestPayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     protected String decryptPayload(Response response, Response.Builder responseBuilder, String responsePayload) throws EncryptionException {
-        return JweEncryption.decryptPayload(responsePayload, config);
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }

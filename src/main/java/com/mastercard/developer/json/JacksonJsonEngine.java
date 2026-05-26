@@ -10,16 +10,11 @@ public class JacksonJsonEngine extends JsonEngine {
 
     @Override
     public JsonProvider getJsonProvider() {
-        return jsonProvider;
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 
     @Override
     public Object parse(String string) {
-        try {
-            return jsonProvider.parse(string);
-        } catch (InvalidJsonException e) {
-            // Jackson refuses to parse primitive types
-            return asPrimitiveValue(string);
-        }
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
 }
